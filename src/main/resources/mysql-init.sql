@@ -1,0 +1,25 @@
+CREATE DATABASE IF NOT EXISTS zinterview
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
+
+USE zinterview;
+
+CREATE TABLE IF NOT EXISTS `user` (
+    id INT NOT NULL AUTO_INCREMENT,
+    email VARCHAR(255) UNIQUE,
+    name VARCHAR(255),
+    password VARCHAR(255),
+    phone VARCHAR(20) NOT NULL,
+    status VARCHAR(255),
+    role VARCHAR(255),
+    PRIMARY KEY (id)
+) ENGINE=InnoDB;
+
+ALTER TABLE `user` MODIFY COLUMN phone VARCHAR(20) NOT NULL;
+
+CREATE TABLE IF NOT EXISTS candidate (
+    id INT NOT NULL AUTO_INCREMENT,
+    candidate VARCHAR(255) UNIQUE,
+    votes INT NOT NULL DEFAULT 0,
+    PRIMARY KEY (id)
+) ENGINE=InnoDB;
